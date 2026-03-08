@@ -2,6 +2,9 @@
 const productCardContainer = document.getElementById("product-card-container");
 const cartContainer = document.getElementById("cart-container");
 const productContainer = document.getElementById("product-container");
+const categoriesDropdown = document.getElementById("categories-dropdown");
+const searchTextbox = document.getElementById("search-textbox");
+const searchBtn = document.getElementById("search-button");
 
 // Klass som representerar produkter
 class Product {
@@ -65,7 +68,7 @@ async function getAllProducts() {
   console.log(products);
 
   // Kallar på funktionen här under som skapar product cards
-  createProductCards();
+  createProductCards(products);
 }
 
 // Hämtar en enskild produkt via dess ID
@@ -99,10 +102,10 @@ async function getSingleProduct() {
 }
 
 // Skapar product cards
-function createProductCards() {
+function createProductCards(productsArray) {
   // Lägger till HTML för alla produkter i product-arrayen. Eftersom vi inte tar
   // in någon user input så ska det vara lugnt att använda innerHTML här.
-  products.forEach(product => {
+  productsArray.forEach(product => {
     productCardContainer.innerHTML += `
       <div class="product-card">
         <div class="product-card-image-wrapper">
@@ -259,6 +262,33 @@ function clearCart() {
   console.log("Cleared products from cart");
 }
 
+// Söker efter en kategori
+function searchByCategory() {
+  // Hämtar kategorin som ska sökas efter från dropdown-menyn
+  const searchCategory = categoriesDropdown.value;
+
+  // Hämtar sökordet från sökrutan
+  const searchTerm = searchTextbox.value.toLowerCase();
+
+  // Använder filter för att loopa igenom hela products-arrayen.
+  // Alla produkter som både har en titel som innehåller texten
+  // i sökrutan, och matchar den valda kategorin i dropdownmenyn, 
+  // stoppas in i searchResults-arrayen.
+  const searchResults = products.filter(product => {
+    const matchesTitle = product.title.toLowerCase().includes(searchTerm);
+    const matchesCategory = searchCategory === "all items" || product.category === searchCategory;
+    return matchesTitle && matchesCategory;
+  });
+
+  // Rensar alla product cards och skapar nya med searchResults-arrayen
+  // för att kunna visa sökresultaten
+  productCardContainer.innerHTML = "";
+  createProductCards(searchResults);
+
+  console.log(`Found ${searchResults.length} results for "${searchTerm}" in category "${searchCategory}"`);
+}
+
+// Kör funktioner när sidorna laddas
 window.onload = () => {
   updateCart();
 

@@ -12,6 +12,18 @@
       <button onclick="getAllProducts()">GET ALL PRODUCTS</button>
       <button onclick="clearAllProducts()">CLEAR ALL PRODUCTS</button>
     </div>
+    <div class="search-controls">
+      <label for="categories">Category: </label>
+      <select name="categories" id="categories-dropdown">
+        <option value="all items">All items</option>
+        <option value="men's clothing">Men's clothing</option>
+        <option value="jewelery">Jewelery</option>
+        <option value="electronics">Electronics</option>
+        <option value="women's clothing">Women's clothing</option>
+      </select>
+      <input id="search-textbox" type="text" />
+      <button id ="search-btn" onclick="searchByCategory()">SEARCH</button>
+    </div>
     <div class="cart-controls">
       <button onclick="toggleCart()">TOGGLE CART</button>
       <button onclick="clearCart()">CLEAR CART</button>
